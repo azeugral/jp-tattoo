@@ -2,38 +2,30 @@
   var d = document, WA = '5585991938975';
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: da pele à obra inteira, com a ficha de museu ----------
-     Cada obra abre num close (o rosto da peça) e afasta até inteira em ~1,3 s.
-     Ciclo de 5 s. Só transform/opacity. */
+  /* ---------- hero JP: monograma cromado entre lettering e preto e cinza ----------
+     Dois quadros trocam a peça a cada 5 s, desencontrados em 2,5 s. Só opacity/transform,
+     e a nova imagem só entra depois do decode(). */
   var hero = d.getElementById('inicio');
-  var OBRAS_H = [{"n": "canela", "f": [0.42, 0.34], "z": 2.8, "alt": "Fechamento lateral de canela com guerreira de cocar, desenho ao lado", "ref": ["Fechamento lateral de canela", "Arte autoral, com o desenho ao lado"], "pele": ["8 horas", "Uma sessão"]}, {"n": "senhora", "f": [0.5, 0.26], "z": 3.0, "alt": "Nossa Senhora e Sagrado Coração no antebraço, preto e cinza", "ref": ["Nossa Senhora e Sagrado Coração", "Fechamento completo, tema religioso"], "pele": ["1ª sessão", "O fechamento continua"]}, {"n": "lettering", "f": [0.42, 0.38], "z": 3.0, "alt": "Custom lettering autoral na perna", "ref": ["Custom lettering autoral", "Criado a partir da referência do cliente"], "pele": ["Uma sessão", "Lettering na perna"]}, {"n": "leao", "f": [0.55, 0.5], "z": 2.8, "alt": "Leão com relógio no antebraço, preto e cinza", "ref": ["Leão com relógio", "Reforma de um trabalho antigo"], "pele": ["Reforma", "Mais de um ano depois"]}, {"n": "caveira", "f": [0.5, 0.4], "z": 2.8, "alt": "Caveira com cocar no antebraço, desenho ao lado", "ref": ["Caveira com cocar", "Fechamento interno do antebraço"], "pele": ["7 horas", "Uma sessão"]}, {"n": "lobo", "f": [0.5, 0.38], "z": 3.0, "alt": "Lobo uivando para a lua no braço", "ref": ["Lobo e lua cheia", "Arte escolhida pelo cliente"], "pele": ["+7 horas", "Uma sessão"]}, {"n": "fortune", "f": [0.5, 0.48], "z": 2.8, "alt": "Lettering Fortune favours the brave com águia na perna", "ref": ["Fortune favours the brave", "“A sorte favorece os corajosos”"], "pele": ["Lettering e águia", "Encaixado em outro trabalho"]}];
-  var CICLO = 5000, ZOOM = 1300, EASE = 'cubic-bezier(.2,.75,.1,1)';
-  var jan = d.getElementById('qJanela'), fR = d.getElementById('fichaRef'), fP = d.getElementById('fichaPele');
-  OBRAS_H.forEach(function (o) { var im = new Image(); im.src = 'img/h/' + o.n + '.webp'; o.im = im; });
-  function ficha(el, v) {
-    el.classList.add('troca');
-    setTimeout(function () { el.querySelector('.f-t').textContent = v[0]; el.querySelector('.f-s').textContent = v[1]; el.classList.remove('troca'); }, 300);
-  }
-  function abrir(i, primeira) {
-    var o = OBRAS_H[i], im = jan.querySelector('img:last-child');
-    if (!primeira) {
-      im = d.createElement('img'); im.src = o.im.src; im.alt = o.alt; im.width = 1200; im.height = 1500;
-      jan.appendChild(im);
-      var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
-      setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 450);
-      ficha(fR, o.ref); ficha(fP, o.pele);
+  var SETS = { letra: [["lettering", "Custom lettering na perna"], ["l1", "Coração puro, mente forte"], ["fortune", "Fortune favours the brave"], ["l3", "O maior dos espíritos habita em mim"], ["l2", "Si vis pacem para bellum"]], preto: [["canela", "Fechamento de canela, 8 horas"], ["leao", "Leão com relógio"], ["caveira", "Caveira com cocar, 7 horas"], ["senhora", "Nossa Senhora e Sagrado Coração"], ["lobo", "Lobo e lua cheia, +7 horas"]] };
+  var CICLO = 5000;
+  [].forEach.call(hero.querySelectorAll('.hj-q'), function (q, k) {
+    var set = SETS[q.dataset.set], jan = q.querySelector('.hj-jan'), tt = q.querySelector('.hj-t'), i = 0;
+    function troca() {
+      if (d.hidden || !vis) return;
+      i = (i + 1) % set.length;
+      var o = set[i], im = new Image(); im.src = 'img/hq/' + o[0] + '.webp'; im.alt = o[1]; im.width = 640; im.height = 800;
+      (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        jan.appendChild(im);
+        im.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1100, easing: 'cubic-bezier(.2,.75,.1,1)', fill: 'both' });
+        tt.classList.add('troca'); setTimeout(function () { tt.textContent = o[1]; tt.classList.remove('troca'); }, 300);
+        var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
+        setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 1150);
+      });
     }
-    im.style.transformOrigin = (o.f[0] * 100) + '% ' + (o.f[1] * 100) + '%';
-    im.animate([{ transform: 'scale(' + o.z + ')', opacity: 0 }, { opacity: 1, offset: .16 }, { transform: 'scale(1)', opacity: 1 }],
-      { duration: ZOOM, easing: EASE, fill: 'both' });
-    im.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }], { duration: CICLO - ZOOM, delay: ZOOM, easing: 'linear', fill: 'forwards' });
-  }
-  if (!reduz) {
-    var atual = 0, vis = true;
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(jan);
-    abrir(0, true);
-    setInterval(function () { if (!vis || d.hidden) return; atual = (atual + 1) % OBRAS_H.length; abrir(atual); }, CICLO);
-  }
+    if (!reduz) setTimeout(function () { troca(); setInterval(troca, CICLO); }, CICLO + k * 2500);
+  });
+  var vis = true;
+  new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(hero);
   requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
 
   /* ---------- topo e gaveta ---------- */

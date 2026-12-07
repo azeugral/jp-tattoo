@@ -16,13 +16,13 @@
 <link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" href="fonts/pirata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/h/canela.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="preload" href="img/marca.svg" as="image">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <header class="topo" id="topo">
   <nav class="menu menu-e" aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#lettering">Lettering</a><a href="#projetos">Projetos</a></nav>
-  <a class="marca" href="#inicio" aria-label="João Paulo, início"><img src="img/marca.png" alt="JP Tattoo"></a>
+  <a class="marca" href="#inicio" aria-label="João Paulo, início"><img src="img/marca.svg" alt="JP Tattoo" width="757" height="954"></a>
   <nav class="menu menu-d" aria-label="Mais"><a href="#sobre">Sobre</a><a href="#estudio">Estúdio</a><a class="mc" href="#marcar">Orçamento</a></nav>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
 </header>
@@ -32,33 +32,25 @@
 </div>
 
 <main>
-<section class="hero" id="inicio">
+<section class="hero hj" id="inicio">
   <h1 class="sr">João Paulo, tatuador de lettering e preto e cinza em Pacajus, Ceará</h1>
-  <div class="palco">
-    <div class="lado lado-e">
-      <p class="nome" aria-hidden="true">João</p>
-      <dl class="ficha" id="fichaRef">
-        <dt>Projeto</dt>
-        <dd class="f-t">Fechamento lateral de canela</dd>
-        <dd class="f-s">Arte autoral, com o desenho ao lado</dd>
-      </dl>
-    </div>
-    <figure class="quadro" aria-label="Projetos tatuados por João Paulo">
-      <div class="q-janela" id="qJanela">
-        <img src="img/h/canela.webp" alt="Fechamento lateral de canela com guerreira de cocar, desenho ao lado" width="1200" height="1500" fetchpriority="high">
-      </div>
+  <div class="hj-palco">
+    <figure class="hj-q hj-q-e" data-set="letra">
+      <div class="hj-jan"><img src="img/hq/lettering.webp" alt="Custom lettering na perna" width="640" height="800" fetchpriority="high"></div>
+      <figcaption><b>Lettering</b><span class="hj-t">Custom lettering na perna</span></figcaption>
     </figure>
-    <div class="lado lado-d">
-      <p class="nome" aria-hidden="true">Paulo</p>
-      <dl class="ficha" id="fichaPele">
-        <dt>Sessão</dt>
-        <dd class="f-t">8 horas</dd>
-        <dd class="f-s">Uma sessão</dd>
-      </dl>
+    <div class="hj-mono">
+      <img src="img/marca.svg" alt="JP Tattoo, monograma de João Paulo" width="757" height="954">
+      <span class="hj-brilho" aria-hidden="true"></span>
     </div>
+    <figure class="hj-q hj-q-d" data-set="preto">
+      <div class="hj-jan"><img src="img/hq/canela.webp" alt="Fechamento de canela, 8 horas" width="640" height="800" fetchpriority="high"></div>
+      <figcaption><b>Preto e cinza</b><span class="hj-t">Fechamento de canela, 8 horas</span></figcaption>
+    </figure>
   </div>
-  <div class="hero-base">
-    <p class="frase">Lettering e preto e cinza em Pacajus · CE</p>
+  <div class="hj-base">
+    <p class="hj-nome">João Paulo</p>
+    <p class="frase">Lettering e preto e cinza · Pacajus · CE</p>
     <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
   </div>
 </section>
@@ -190,6 +182,6 @@
 </div>
 
 <script src="js/obras.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
